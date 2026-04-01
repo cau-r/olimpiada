@@ -6,12 +6,22 @@ public class Questao {
 
 	private long id;
 	private long provaId;
-
 	private String enunciado;
 	private String[] alternativas = new String[5];
 	private char alternativaCorreta;
-
 	private String fenInicial;
+
+	public Questao(long provaId, String enunciado, String[] alternativas, char alternativaCorreta) {
+		this(provaId, enunciado, alternativas, alternativaCorreta, null);
+	}
+
+	public Questao(long provaId, String enunciado, String[] alternativas, char alternativaCorreta, String fenInicial) {
+		this.provaId = provaId;
+		this.enunciado = enunciado;
+		setAlternativas(alternativas);
+		this.alternativaCorreta = AlternativaUtil.normalizar(alternativaCorreta);
+		this.fenInicial = fenInicial;
+	}
 
 	public String getFenInicial() {
 		return fenInicial;
@@ -61,19 +71,11 @@ public class Questao {
 	}
 
 	public void setAlternativaCorreta(char alternativaCorreta) {
-		this.alternativaCorreta = normalizar(alternativaCorreta);
+		this.alternativaCorreta = AlternativaUtil.normalizar(alternativaCorreta);
 	}
 
 	public boolean isRespostaCorreta(char marcada) {
-		return normalizar(marcada) == alternativaCorreta;
-	}
-
-	public static char normalizar(char c) {
-		char up = Character.toUpperCase(c);
-		if (up < 'A' || up > 'E') {
-			throw new IllegalArgumentException("Alternativa deve estar entre A e E.");
-		}
-		return up;
+		return AlternativaUtil.normalizar(marcada) == alternativaCorreta;
 	}
 
 }

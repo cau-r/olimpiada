@@ -8,6 +8,13 @@ public class Tentativa {
 	private long participanteId;
 	private long provaId;
 
+	public Tentativa(Long participanteId, Long provaId){
+		this.participanteId = participanteId;
+		this.provaId = provaId;
+
+	}
+
+
 	private final List<Resposta> respostas = new ArrayList<>();
 
 	public long getId() {
@@ -37,5 +44,9 @@ public class Tentativa {
 	public List<Resposta> getRespostas() {
 		return respostas;
 	}
+
+	public void adicionarResposta(Resposta resposta) {
+    this.respostas.add(resposta);
+}
 
 }
